@@ -1,0 +1,101 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:NR;src:url(../card/fonts/newsreader-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:NR;src:url(../card/fonts/newsreader-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:NR;src:url(../card/fonts/newsreader-latin-600-italic.woff2);font-weight:600;font-style:italic}
+@font-face{font-family:SS;src:url(../card/fonts/SourceSans3.ttf);font-weight:200 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#181F1C}
+#s{position:relative;width:1080px;height:1920px;overflow:hidden;background:#181F1C;color:#fff;font-family:SS,sans-serif}
+.a{will-change:transform,opacity}
+.ph{position:absolute;overflow:hidden;background:#232b27}
+.ph .blur{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(36px) brightness(.55)}
+.ph img{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:50% 50%}
+.cr{position:absolute;right:28px;font-size:22px;color:rgba(255,255,255,.88);text-shadow:0 1px 5px rgba(0,0,0,.9);text-align:right;max-width:1000px}
+.brand{position:absolute;left:60px;top:110px;display:flex;align-items:center;gap:18px}
+.ro{width:84px;height:84px;border-radius:50%;background:#181F1C;border:7px solid #BD5125;display:flex;align-items:center;justify-content:center;font-family:NR;font-weight:700;font-size:46px;padding-bottom:6px}
+.wm{font-family:NR;font-weight:700;font-size:42px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.wm span,.em,em{color:#E0733F}
+em{font-style:italic}
+.kick{color:#E0733F;font-weight:700;font-size:34px;letter-spacing:4px;text-transform:uppercase}
+.hl{font-family:NR;font-weight:600;line-height:1.05;letter-spacing:-1px;text-wrap:balance}
+.grad{position:absolute;left:0;right:0}
+.tile{background:#222B27;border-left:8px solid #BD5125;padding:34px 40px;border-radius:6px}
+.tile .n{font-family:NR;font-weight:700;font-size:112px;line-height:1;color:#fff}
+.tile .l{font-size:36px;line-height:1.25;color:rgba(255,255,255,.82);margin-top:12px}
+.li{display:flex;gap:24px;font-size:42px;line-height:1.28;color:#fff}
+.li i{flex:none;width:18px;height:18px;border-radius:50%;background:#BD5125;margin-top:18px}
+.pill{background:#BD5125;color:#fff;font-weight:700;font-size:40px;padding:20px 40px;border-radius:60px;display:inline-block}
+.small{font-size:26px;color:rgba(255,255,255,.62);line-height:1.4}
+</style></head>
+<body><div id="s"></div>
+<script>
+const W = 1080, H = 1920;
+const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(1 - x, 3);
+let S = null, els = [];
+function el(html, css) { const d = document.createElement('div'); d.className = 'a'; d.innerHTML = html; d.style.cssText = 'position:absolute;' + css; document.getElementById('s').appendChild(d); return d; }
+function photo(p, box) {
+  const d = document.createElement('div'); d.className = 'ph';
+  Object.assign(d.style, { left: box.x + 'px', top: box.y + 'px', width: box.w + 'px', height: box.h + 'px' });
+  if (p.fit === 'contain') { const b = document.createElement('div'); b.className = 'blur'; b.style.backgroundImage = `url("${p.photo}")`; d.appendChild(b); }
+  const i = document.createElement('img'); i.src = p.photo; i.style.objectFit = p.fit === 'contain' ? 'contain' : 'cover'; i.style.objectPosition = p.pos || '50% 35%';
+  d.appendChild(i); document.getElementById('s').appendChild(d); return i;
+}
+const reveal = (e, t0) => ({ e, t0, kind: 'rev' });
+window.setup = async (scene, common) => {
+  S = { scene, anim: [], img: null };
+  const root = document.getElementById('s'); root.innerHTML = '';
+  const A = S.anim;
+  if (scene.type === 'hook') {
+    S.img = photo(scene, { x: 0, y: 0, w: W, h: H });
+    el('', `left:0;right:0;top:0;height:520px;background:linear-gradient(180deg,rgba(0,0,0,.7),rgba(0,0,0,0))`);
+    el('', `left:0;right:0;bottom:0;height:1150px;background:linear-gradient(0deg,rgba(24,31,28,.97) 0,rgba(24,31,28,.9) 45%,rgba(24,31,28,0) 100%)`);
+    el(`<div class="brand" style="position:static"><div class="ro">m.</div><div class="wm">The Melbourne <span>Indian.</span></div></div>`, 'left:60px;top:110px');
+    A.push(reveal(el(`<div class="kick">${scene.kicker || ''}</div>`, 'left:70px;right:70px;bottom:' + (scene.kickBottom || 760) + 'px'), 0.25));
+    A.push(reveal(el(`<div class="hl" style="font-size:${scene.hs || 86}px">${scene.headline}</div>`, 'left:70px;right:70px;bottom:330px'), 0.45));
+    if (scene.sub) A.push(reveal(el(`<div style="font-size:38px;line-height:1.3;color:rgba(255,255,255,.85)">${scene.sub}</div>`, 'left:70px;right:70px;bottom:190px'), 0.9));
+    el(`<div class="cr" style="position:static">${scene.credit}</div>`, 'right:28px;bottom:110px');
+  } else if (scene.type === 'stats') {
+    el(`<div class="kick">${scene.kicker || ''}</div>`, 'left:70px;top:250px');
+    A.push(reveal(el(`<div class="hl" style="font-size:${scene.hs || 72}px">${scene.title}</div>`, 'left:70px;right:70px;top:310px'), 0.1));
+    const n = scene.tiles.length, top0 = scene.tilesTop || 640, gap = 36, th = scene.tileH || (n > 3 ? 230 : 280);
+    scene.tiles.forEach((t, k) => A.push(reveal(el(`<div class="tile" style="height:${th}px"><div class="n">${t.n}</div><div class="l">${t.l}</div></div>`, `left:70px;right:70px;top:${top0 + k * (th + gap)}px`), 0.5 + k * 0.55)));
+    if (scene.note) A.push(reveal(el(`<div class="small">${scene.note}</div>`, 'left:70px;right:70px;bottom:150px'), 0.6 + n * 0.55));
+  } else if (scene.type === 'band') {
+    const bh = scene.bandH || 860;
+    S.img = photo(scene, { x: 0, y: 0, w: W, h: bh });
+    el('', `left:0;right:0;top:0;height:300px;background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,0))`);
+    el(`<div class="cr" style="position:static">${scene.credit}</div>`, `right:28px;top:${bh - 46}px`);
+    A.push(reveal(el(`<div class="kick" style="margin-bottom:12px">${scene.kicker || ''}</div><div class="hl" style="font-size:${scene.hs || 64}px">${scene.title}</div>`, `left:70px;right:70px;top:${bh + 60}px`), 0.15));
+    const top = bh + (scene.itemsTop || 260);
+    const items = scene.items.map(x => `<div class="li"><i></i><div>${x}</div></div>`);
+    items.forEach((h, k) => A.push(reveal(el(h, `left:70px;right:70px;top:${top + k * (scene.itemGap || 150)}px`), 0.6 + k * 0.7)));
+  } else if (scene.type === 'outro') {
+    A.push(reveal(el(`<div style="display:flex;flex-direction:column;align-items:center;gap:30px"><div class="ro" style="width:170px;height:170px;font-size:96px;border-width:12px;padding-bottom:12px">m.</div><div class="wm" style="font-size:64px">The Melbourne <span>Indian.</span></div></div>`, 'left:0;right:0;top:520px'), 0.05));
+    A.push(reveal(el(`<div style="text-align:center;font-size:44px;line-height:1.4">${scene.line || 'Read the full story in'}<br><b>English · हिन्दी · ਪੰਜਾਬੀ</b></div>`, 'left:60px;right:60px;top:930px'), 0.4));
+    A.push(reveal(el(`<div style="text-align:center"><span class="pill">themelbourneindian.com.au</span></div>`, 'left:0;right:0;top:1150px'), 0.7));
+    A.push(reveal(el(`<div class="small" style="text-align:center">${common.sources || ''}<br>${common.photos || ''}</div>`, 'left:80px;right:80px;bottom:170px'), 0.9));
+  }
+  await document.fonts.ready;
+  await Promise.all([...document.images].map(i => i.complete && i.naturalWidth ? 1 : new Promise(r => { i.onload = r; i.onerror = r; })));
+  // overflow guard: report any text element running past the frame or overlapping the next
+  const tx = [...document.querySelectorAll('#s > .a')].filter(e => e.textContent.trim());
+  const boxes = tx.map(e => e.getBoundingClientRect()).filter(r => r.height > 0);
+  let over = boxes.some(r => r.bottom > H - 60 || r.right > W + 1 || r.top < 0);
+  // overlapping text blocks (e.g. a long headline running into the sub line)
+  for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) { const a = boxes[i], b = boxes[j]; if (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom) over = true; }
+  return { over, nat: S.img ? [S.img.naturalWidth, S.img.naturalHeight] : null };
+};
+window.frame = (t) => {
+  const sc = S.scene, d = sc.dur;
+  if (S.img) {
+    const z = sc.zoom || [1.0, 1.07], p = sc.pan || [0, 0, 0, 0];
+    const u = t / d, zz = z[0] + (z[1] - z[0]) * u, x = p[0] + (p[2] - p[0]) * u, y = p[1] + (p[3] - p[1]) * u;
+    S.img.style.transform = `translate(${x}px,${y}px) scale(${zz})`;
+  }
+  for (const a of S.anim) { const k = ease((t - a.t0) / 0.55); a.e.style.opacity = k; a.e.style.transform = `translateY(${(1 - k) * 40}px)`; }
+  const fade = Math.min(1, t / 0.25, (d - t) / 0.25);
+  document.getElementById('s').style.opacity = Math.max(0, fade);
+};
+</script></body></html>

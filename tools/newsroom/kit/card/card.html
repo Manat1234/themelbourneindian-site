@@ -1,0 +1,62 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:NR;src:url(fonts/newsreader-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:NR;src:url(fonts/newsreader-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:NR;src:url(fonts/newsreader-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:NR;src:url(fonts/newsreader-latin-500-italic.woff2);font-weight:500;font-style:italic}
+@font-face{font-family:NR;src:url(fonts/newsreader-latin-600-italic.woff2);font-weight:600;font-style:italic}
+@font-face{font-family:NR;src:url(fonts/newsreader-latin-700-italic.woff2);font-weight:700;font-style:italic}
+@font-face{font-family:SS;src:url(fonts/SourceSans3.ttf);font-weight:200 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#181F1C}
+#c{position:relative;width:1080px;height:1350px;background:#181F1C;color:#fff;font-family:SS,sans-serif}
+#ph{position:absolute;left:0;top:0;width:1080px;height:var(--ph,740px);overflow:hidden;background:#2a332f}
+#ph img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 35%);display:block}
+#ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.68) 0,rgba(0,0,0,.25) 16%,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 78%,rgba(24,31,28,.55) 100%)}
+#brand{position:absolute;left:52px;top:46px;display:flex;align-items:center;gap:18px;z-index:2}
+#roundel{width:78px;height:78px;border-radius:50%;background:#181F1C;border:6px solid #BD5125;display:flex;align-items:center;justify-content:center;font-family:NR;font-weight:700;font-size:44px;color:#fff;padding-bottom:6px}
+#wm{font-family:NR;font-weight:700;font-size:40px;letter-spacing:-.5px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+#wm span{color:#E0733F}
+#tag{position:absolute;right:52px;top:62px;z-index:2;background:#181F1C;color:#fff;font-weight:700;font-size:24px;letter-spacing:3px;text-transform:uppercase;padding:12px 20px 12px 18px;border-radius:4px;display:flex;align-items:center;gap:12px}
+#tag i{width:12px;height:12px;border-radius:50%;background:#BD5125;display:block}
+#credit{position:absolute;right:24px;top:calc(var(--ph,740px) - 40px);z-index:2;font-size:17px;color:rgba(255,255,255,.85);text-shadow:0 1px 4px rgba(0,0,0,.8);max-width:900px;text-align:right}
+#panel{position:absolute;left:0;right:0;top:var(--ph,740px);bottom:0;padding:44px 60px 0 60px;display:flex;flex-direction:column}
+#kicker{color:#E0733F;font-weight:700;font-size:26px;letter-spacing:3px;text-transform:uppercase;margin-bottom:16px}
+#hl{font-family:NR;font-weight:600;font-size:var(--hs,64px);line-height:1.04;letter-spacing:-.8px;color:#fff;text-wrap:balance}
+#hl em{color:#E0733F;font-style:italic}
+#para{margin-top:22px;font-size:var(--ps,29px);line-height:1.32;color:rgba(255,255,255,.80)}
+#para b{color:#fff;font-weight:700}
+#url{position:absolute;left:60px;bottom:48px;background:#BD5125;color:#fff;font-weight:700;font-size:26px;letter-spacing:.5px;padding:13px 26px;border-radius:40px}
+#langs{position:absolute;right:60px;bottom:58px;font-size:24px;color:rgba(255,255,255,.6);letter-spacing:1px}
+</style></head>
+<body><div id="c">
+<div id="ph"><img id="img"></div>
+<div id="brand"><div id="roundel">m.</div><div id="wm">The Melbourne <span>Indian.</span></div></div>
+<div id="tag"><i></i><b id="tagt"></b></div>
+<div id="credit"></div>
+<div id="panel"><div id="kicker"></div><div id="hl"></div><div id="para"></div></div>
+<div id="url">themelbourneindian.com.au</div>
+<div id="langs">English · हिन्दी · ਪੰਜਾਬੀ</div>
+</div>
+<script>
+window.fill = async (s) => {
+  const r = document.documentElement.style;
+  if (s.photoHeight) r.setProperty('--ph', s.photoHeight + 'px');
+  if (s.pos) r.setProperty('--pos', s.pos);
+  document.getElementById('img').src = s.photo;
+  document.getElementById('tagt').textContent = s.tag || '';
+  document.getElementById('credit').textContent = s.credit || '';
+  document.getElementById('kicker').textContent = s.kicker || '';
+  document.getElementById('hl').innerHTML = s.headline;   // may contain <em>
+  document.getElementById('para').innerHTML = s.para || ''; // may contain <b>
+  await document.fonts.ready;
+  await new Promise(res => { const i = document.getElementById('img'); if (i.complete && i.naturalWidth) res(); else { i.onload = res; i.onerror = res; } });
+  // auto-fit: shrink headline then paragraph until panel content clears the URL pill
+  const panel = document.getElementById('panel'), url = document.getElementById('url');
+  let hs = s.hs || 64, ps = s.ps || 29;
+  const fits = () => { const p = document.getElementById('para').getBoundingClientRect(); return p.bottom < url.getBoundingClientRect().top - 28; };
+  for (let k = 0; k < 40 && !fits(); k++) { if (hs > 50) hs -= 2; else if (ps > 24) ps -= 1; else if (hs > 42) hs -= 2; else break; r.setProperty('--hs', hs + 'px'); r.setProperty('--ps', ps + 'px'); }
+  return { fits: fits(), hs, ps, nat: [document.getElementById('img').naturalWidth, document.getElementById('img').naturalHeight] };
+};
+</script></body></html>
