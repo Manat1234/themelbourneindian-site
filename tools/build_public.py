@@ -123,29 +123,64 @@ def nwords(a):
         elif b.get("note"): n += len(b["note"].split())
     return n
 
+SNAP_RECENT, SNAP_PER_SECTION = 60, 6
+CARD_IMG = ("url", "srcset", "alt", "file")
 def light(site, slug=None, directory=False):
-    """Page snapshot without story bodies (except this page's story) or the directory, to keep pages small.
-    The app loads the full data/site.json in the background."""
+    """Page snapshot, kept small for phones: the page's own story in full, plus card fields (headline, dek, photo)
+    for the newest stories and the newest few in every section, which is all the front page and rails show.
+    The app loads data/site.json (section pages, search, directory) or data/a/<slug>.json (another story) only when needed."""
     out = {k: v for k, v in site.items() if k not in ("articles", "directory")}
     out["partial"] = True
+    order = sorted(site["articles"], key=lambda a: (a.get("date") or "", a.get("liveAt") or a.get("approvedAt") or ""), reverse=True)
+    keep, per = set(), {}
+    for a in order:
+        n = per.get(a.get("section"), 0)
+        if len(keep) < SNAP_RECENT or n < SNAP_PER_SECTION:
+            keep.add(a["slug"]); per[a.get("section")] = n + 1
     arts = []
-    for a in site["articles"]:
+    for a in order:
         if a["slug"] == slug: arts.append(a); continue
-        x = {k: v for k, v in a.items() if k not in ("sources", "risk_note", "desk_note", "corrections")}
+        if a["slug"] not in keep: continue
+        x = {k: a[k] for k in ("slug", "section", "type", "date", "approvedAt", "liveAt", "priority", "featured", "status", "expires", "live") if k in a}
         for l in ("en", "hi", "pa"):
-            if isinstance(x.get(l), dict): x[l] = {k: v for k, v in x[l].items() if k != "body"}
+            if isinstance(a.get(l), dict): x[l] = {k: v for k, v in a[l].items() if k in ("headline", "dek")}
+        im = a.get("image")
+        if im: x["image"] = {k: im[k] for k in CARD_IMG if k in im}
+        else: x["figure"] = a.get("figure")
         x["mins"] = max(1, -(-nwords(a) // 200)); arts.append(x)
     out["articles"] = arts
     out["directory"] = site.get("directory") or [] if directory else []
     return out
+
+def apply_expiry(site):
+    """tools/expiry.json: {slug: "YYYY-MM-DD"} for time-bound stories published before stories carried their own
+    expires date. From that date they leave the front page and Read next; they stay in sections, search and the archive."""
+    f = P("tools", "expiry.json")
+    if not os.path.exists(f): return
+    ex = json.load(open(f, encoding="utf-8")).get("expires", {})
+    for a in site["articles"]:
+        if a["slug"] in ex and not a.get("expires"): a["expires"] = ex[a["slug"]]
+
+def write_article_files(site):
+    """data/a/<slug>.json: one small file per story, so opening another story loads just that story."""
+    d = P("data", "a"); os.makedirs(d, exist_ok=True)
+    live = set()
+    for a in site["articles"]:
+        live.add(a["slug"] + ".json")
+        body = json.dumps(a, ensure_ascii=False, sort_keys=True)
+        fp = os.path.join(d, a["slug"] + ".json")
+        if not os.path.exists(fp) or open(fp, encoding="utf-8").read() != body: open(fp, "w", encoding="utf-8").write(body)
+    for f in os.listdir(d):
+        if f not in live: os.remove(os.path.join(d, f))
 
 def V(a, l): return a.get(l) if (a.get(l) or {}).get("headline") else None
 
 def main():
     site = json.load(open(P("data", "site.json"), encoding="utf-8"))
     site["articles"] = [a for a in site["articles"] if a.get("status") == "published"]
-    build_images(site); build_brand()
+    build_images(site); build_brand(); apply_expiry(site)
     json.dump(site, open(P("data", "site.json"), "w", encoding="utf-8"), ensure_ascii=False, sort_keys=True)
+    write_article_files(site)
     tpl = clean_template(open(P("tools", "app-page.html"), encoding="utf-8").read())
     assert 'noindex' not in tpl
     # the app code goes in one shared, cached file (app.<hash>.js) instead of being repeated in every page

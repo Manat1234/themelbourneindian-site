@@ -54,7 +54,7 @@ const T = {
     translatedNote: '', empty: 'No stories here yet.', subscribe: 'Subscribe', listBiz: 'List your business',
     houseAdTitle: 'Reach Melbourne\'s Indian communities', houseAdText: 'Founding advertising packages in English, Hindi and Punjabi.', houseAdCta: 'Advertise with us',
     footAbout: 'An independent, free-to-read news service for Melbourne\'s Indian communities, in English, Hindi and Punjabi.',
-    sections: 'Sections', publication: 'The publication', editions: 'Editions', workWith: 'Work with us'
+    sections: 'Sections', publication: 'The publication', editions: 'Editions', workWith: 'Work with us', search: 'Search', siteH1: 'News for Melbourne\'s Indian communities, in English, Hindi and Punjabi'
   },
   hi: {
     tagline: 'भारतीय जड़ें। मेलबर्न की कहानियाँ।', edition: 'मेलबर्न संस्करण', free: 'पढ़ना निःशुल्क',
@@ -72,7 +72,7 @@ const T = {
     translatedNote: 'यह ख़बर अंग्रेज़ी से अनूदित है और मूल से मिलाई गई है। अनुवाद में ग़लती दिखे तो हमें बताएँ।', empty: 'यहाँ अभी कोई ख़बर नहीं है।', subscribe: 'सदस्यता लें', listBiz: 'अपना व्यवसाय जोड़ें',
     houseAdTitle: 'मेलबर्न के भारतीय समुदायों तक पहुँचें', houseAdText: 'अंग्रेज़ी, हिंदी और पंजाबी में शुरुआती विज्ञापन पैकेज।', houseAdCta: 'विज्ञापन दें',
     footAbout: 'मेलबर्न के भारतीय समुदायों के लिए अंग्रेज़ी, हिंदी और पंजाबी में एक स्वतंत्र, निःशुल्क समाचार सेवा।',
-    sections: 'खंड', publication: 'प्रकाशन', editions: 'संस्करण', workWith: 'हमारे साथ'
+    sections: 'खंड', publication: 'प्रकाशन', editions: 'संस्करण', workWith: 'हमारे साथ', search: 'खोजें', siteH1: 'मेलबर्न के भारतीय समुदायों की ख़बरें, अंग्रेज़ी, हिंदी और पंजाबी में'
   },
   pa: {
     tagline: 'ਭਾਰਤੀ ਜੜ੍ਹਾਂ। ਮੈਲਬਰਨ ਦੀਆਂ ਕਹਾਣੀਆਂ।', edition: 'ਮੈਲਬਰਨ ਐਡੀਸ਼ਨ', free: 'ਪੜ੍ਹਨਾ ਮੁਫ਼ਤ',
@@ -90,7 +90,7 @@ const T = {
     translatedNote: 'ਇਹ ਖ਼ਬਰ ਅੰਗਰੇਜ਼ੀ ਤੋਂ ਅਨੁਵਾਦ ਕੀਤੀ ਗਈ ਹੈ ਅਤੇ ਮੂਲ ਨਾਲ ਮਿਲਾਈ ਗਈ ਹੈ। ਅਨੁਵਾਦ ਵਿੱਚ ਗ਼ਲਤੀ ਦਿਸੇ ਤਾਂ ਸਾਨੂੰ ਦੱਸੋ।', empty: 'ਇੱਥੇ ਅਜੇ ਕੋਈ ਖ਼ਬਰ ਨਹੀਂ।', subscribe: 'ਸਬਸਕ੍ਰਾਈਬ ਕਰੋ', listBiz: 'ਆਪਣਾ ਕਾਰੋਬਾਰ ਜੋੜੋ',
     houseAdTitle: 'ਮੈਲਬਰਨ ਦੇ ਭਾਰਤੀ ਭਾਈਚਾਰਿਆਂ ਤੱਕ ਪਹੁੰਚੋ', houseAdText: 'ਅੰਗਰੇਜ਼ੀ, ਹਿੰਦੀ ਅਤੇ ਪੰਜਾਬੀ ਵਿੱਚ ਸ਼ੁਰੂਆਤੀ ਇਸ਼ਤਿਹਾਰ ਪੈਕੇਜ।', houseAdCta: 'ਇਸ਼ਤਿਹਾਰ ਦਿਓ',
     footAbout: 'ਮੈਲਬਰਨ ਦੇ ਭਾਰਤੀ ਭਾਈਚਾਰਿਆਂ ਲਈ ਅੰਗਰੇਜ਼ੀ, ਹਿੰਦੀ ਅਤੇ ਪੰਜਾਬੀ ਵਿੱਚ ਇੱਕ ਆਜ਼ਾਦ, ਮੁਫ਼ਤ ਖ਼ਬਰ ਸੇਵਾ।',
-    sections: 'ਹਿੱਸੇ', publication: 'ਪ੍ਰਕਾਸ਼ਨ', editions: 'ਐਡੀਸ਼ਨ', workWith: 'ਸਾਡੇ ਨਾਲ'
+    sections: 'ਹਿੱਸੇ', publication: 'ਪ੍ਰਕਾਸ਼ਨ', editions: 'ਐਡੀਸ਼ਨ', workWith: 'ਸਾਡੇ ਨਾਲ', search: 'ਖੋਜੋ', siteH1: 'ਮੈਲਬਰਨ ਦੇ ਭਾਰਤੀ ਭਾਈਚਾਰਿਆਂ ਦੀਆਂ ਖ਼ਬਰਾਂ, ਅੰਗਰੇਜ਼ੀ, ਹਿੰਦੀ ਅਤੇ ਪੰਜਾਬੀ ਵਿੱਚ'
   }
 };
 const MONTHS = {
@@ -166,6 +166,9 @@ function findArticle(slug) {
 const has = (a, l) => !!(a && a[l] && a[l].headline);
 const V = (a, l) => has(a, l) ? a[l] : a.en;
 const vlang = (a, l) => has(a, l) ? l : 'en';
+// Time-bound stories (forecasts, 'this Saturday' events, election-week guides) carry an expires date (YYYY-MM-DD or ISO time).
+// From that date they leave the front page, Read next and More in rails; they stay in section pages, search and the archive.
+const expired = a => { const e = a && a.expires; if (!e) return false; return e.length <= 10 ? today() >= e : Date.now() >= Date.parse(e); };
 
 /* ================= visuals ================= */
 const SKY = 'M0 320V226h30v-37h38v65h25V167h24v-44h15V90h8v33h15v44h23v88h17V192h38v-72h20v72h25V149h39v91h29v-78h31V98h15v-47h7V19h5v32h8v47h17v64h36v91h30v-74h22v-42h24v42h24V90h15v-48h10v48h17v135h31V166h25v-35h30v85h20v-59h42v98h20V135h19v-28h29v28h22v120h35V182h25v-43h27v43h13v138Z';
@@ -224,6 +227,7 @@ function statusBadge(a) { return a.status && a.status !== 'published' && preview
 function meta(a, l) { return `<div class="meta">${esc(shortDate(a.date, l))} · ${mins(a)} ${esc(T[l].min)}${statusBadge(a)}</div>`; }
 
 /* ================= ads ================= */
+let houseShown = false; // the house 'Advertise with us' box appears at most once per page
 function liveAds(slot) { const t = today(); return (site.ads || []).filter(x => x.slot === slot && x.status === 'live' && (!x.start || x.start <= t) && (!x.end || x.end >= t)); }
 function adSlot(slot, l, seed = 0) {
   const ads = liveAds(slot);
@@ -231,6 +235,8 @@ function adSlot(slot, l, seed = 0) {
     const ad = ads[seed % ads.length];
     return `<aside class="ad ad-${slot}" aria-label="${esc(T[l].ad)}"><span class="ad-label">${esc(T[l].ad)} · ${esc(ad.advertiser)}</span><h4>${esc(ad.headline)}</h4><p>${esc(ad.text || '')}</p>${ad.url ? `<a class="btn sm ghost" href="${esc(ad.url)}" target="_blank" rel="noopener sponsored">${esc(ad.cta || 'Learn more')}</a>` : ''}</aside>`;
   }
+  if (houseShown) return '';
+  houseShown = true;
   return `<aside class="ad ad-house ad-${slot}" aria-label="${esc(T[l].ad)}"><span class="ad-label">${esc(T[l].ad)} · The Melbourne Indian</span><h4>${esc(T[l].houseAdTitle)}</h4><p>${esc(T[l].houseAdText)}</p><a class="btn sm" href="${href.page(l, 'advertise')}">${esc(T[l].houseAdCta)}</a></aside>`;
 }
 
@@ -276,12 +282,12 @@ function chrome(r, inner, opts = {}) {
   const draftbar = previewMode() ? `<div class="draftbar"><div class="wrap"><span class="badge b-draft">Preview</span> You are seeing drafts and held stories as editors see them. The public site shows approved stories only. <a href="${href.desk('stories')}">Back to the desk</a> <button class="btn sm ghost" data-act="exit-preview">Exit preview</button></div></div>` : '';
   return `${draftbar}
 <div class="util"><div class="wrap util-in"><div class="util-l"><strong>${esc(t.edition)}</strong><span>${esc(longDate(today(), l))}</span><span>${esc(t.free)}</span></div>
-<div class="util-r"><a class="util-search" href="${href.page(l, 'search')}" aria-label="Search"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg> Search</a><a class="util-sup" href="${href.page(l, 'support')}">${esc((SUP[l] || SUP.en).nav)}</a><a class="util-sub" href="${href.page(l, 'newsletter')}">${esc(t.subscribe)}</a><a href="${href.page(l, 'directory')}">${esc(t.directory)}</a><a href="${href.page(l, 'advertise')}">${esc(t.advertise)}</a>${S.isEditor ? `<a class="desk-link" href="${href.desk()}">Newsroom desk</a>` : ''}</div></div></div>
+<div class="util-r"><a class="util-search" href="${href.page(l, 'search')}" aria-label="${esc(t.search)}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg> <span class="util-search-t">${esc(t.search)}</span></a><a class="util-sup" href="${href.page(l, 'support')}">${esc((SUP[l] || SUP.en).nav)}</a><a class="util-sub" href="${href.page(l, 'newsletter')}">${esc(t.subscribe)}</a><a href="${href.page(l, 'directory')}">${esc(t.directory)}</a><a href="${href.page(l, 'advertise')}">${esc(t.advertise)}</a>${S.isEditor ? `<a class="desk-link" href="${href.desk()}">Newsroom desk</a>` : ''}</div></div></div>
 <header class="mast"><div class="wrap mast-in">
 <a class="identity" href="${href.home(l)}" aria-label="The Melbourne Indian home"><span class="brandmark" aria-hidden="true">m.</span><span><span class="brand" lang="en">The Melbourne <em>Indian.</em></span><span class="tagline">${esc(t.tagline)}</span></span></a>
 <nav class="edition-line" aria-label="Edition"><span class="ed-links">${LANGS.map((x, i) => `${i ? '<span class="ed-sep" aria-hidden="true">|</span>' : ''}<a href="${sw[x]}" lang="${x}"${x === l ? ' aria-current="true"' : ''}>${LANG_FULL[x]}</a>`).join('')}</span></nav>
 </div>
-<nav class="nav" aria-label="Sections"><div class="wrap nav-in"><a href="${href.home(l)}"${r.view === 'home' ? ' aria-current="page"' : ''}>${esc(t.home)}</a>${SECTIONS.map(s => `<a ${secVar(s)} href="${href.sec(l, s)}"${opts.activeSec === s ? ' aria-current="page"' : ''}>${esc(t.sec[s])}</a>`).join('')}<span class="spacer"></span><a class="nav-search" href="${href.page(l, 'search')}"${r.page === 'search' ? ' aria-current="page"' : ''}><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Search</a><a href="${href.page(l, 'standards')}">${esc(t.standards)}</a></div></nav>
+<nav class="nav" aria-label="Sections"><div class="wrap nav-in"><a href="${href.home(l)}"${r.view === 'home' ? ' aria-current="page"' : ''}>${esc(t.home)}</a>${SECTIONS.map(s => `<a ${secVar(s)} href="${href.sec(l, s)}"${opts.activeSec === s ? ' aria-current="page"' : ''}>${esc(t.sec[s])}</a>`).join('')}<span class="spacer"></span><a class="nav-search" href="${href.page(l, 'search')}"${r.page === 'search' ? ' aria-current="page"' : ''}><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>${esc(t.search)}</a><a href="${href.page(l, 'standards')}">${esc(t.standards)}</a></div></nav>
 </header>
 ${ticker}
 <main id="main">${inner}</main>
@@ -303,7 +309,7 @@ function storyCardSecond(a, l) {
 }
 function viewHome(r) {
   const l = r.lang; const t = T[l];
-  const all = sorted(allArticles());
+  const all = sorted(allArticles().filter(a => !expired(a)));
   const inLang = l === 'en' ? all : all.filter(a => has(a, l));
   const enOnly = l === 'en' ? [] : all.filter(a => !has(a, l));
   if (!all.length) return chrome(r, `<div class="wrap"><p class="empty" style="margin:40px 0">${esc(t.empty)}</p></div>`);
@@ -345,7 +351,7 @@ function viewHome(r) {
   const heroLabel = { en: 'Top stories', hi: 'मुख्य ख़बरें', pa: 'ਮੁੱਖ ਖ਼ਬਰਾਂ' }[l] || 'Top stories';
   const hero = !leads.length ? '' : `<div class="hero" data-hero aria-roledescription="carousel" aria-label="${esc(heroLabel)}"><div class="hero-track">${leads.map((a, i) => { const v = V(a, l), vl = vlang(a, l); return `<article class="lead-story hero-slide${i === 0 ? ' is-on' : ''}" ${secVar(a.section)} aria-roledescription="slide" aria-label="${i + 1} / ${leads.length}"${i ? ' aria-hidden="true" inert' : ''}><a class="story-link" href="${href.art(l, a.slug)}" tabindex="-1" aria-hidden="true">${media(a, vl, '', false, i === 0)}</a><div class="hero-txt">${slideTag(a)}${kicker(a, l)}<a class="story-link" href="${href.art(l, a.slug)}" lang="${vl}"><h2>${esc(v.headline)}</h2></a><p class="dek" lang="${vl}">${esc(v.dek)}</p>${meta(a, l)}</div></article>`; }).join('')}</div>${leads.length > 1 ? `<div class="hero-ctl"><button type="button" class="hero-btn" data-hero-act="prev" aria-label="Previous story">&#8249;</button><div class="hero-dots">${leads.map((a, i) => `<button type="button" class="hero-dot" data-hero-act="go" data-hero-i="${i}" aria-label="Story ${i + 1}: ${esc(V(a, l).headline)}"${i === 0 ? ' aria-current="true"' : ''}><i></i></button>`).join('')}</div><button type="button" class="hero-btn" data-hero-act="next" aria-label="Next story">&#8250;</button><button type="button" class="hero-btn hero-pause" data-hero-act="pause" aria-label="Pause rotation" aria-pressed="false">&#10074;&#10074;</button></div>` : ''}</div>`;
   const dates = (site.dates || []).filter(d => d.date >= today()).slice(0, 6);
-  let html = `<div class="wrap"><section class="front">
+  let html = `<h1 class="sr-only">The Melbourne Indian: ${esc(t.siteH1)}</h1><div class="wrap"><section class="front">
 <div class="lead-pkg">
 ${hero}
 ${seconds.map(a => storyCardSecond(a, l)).join('')}
@@ -367,7 +373,7 @@ ${more.length ? `<ul>${more.slice(0, 3).map(a => `<li><a href="${href.art(l, a.s
   }).filter(Boolean);
   if (blocks.length) html += `<div class="sections">${blocks.join('')}</div>`;
   html += `</div>`;
-  const guides = pool.filter(a => (a.type === 'guide' || a.type === 'explainer') && !leads.includes(a) && !seconds.includes(a)).slice(0, 4);
+  const guides = pool.filter(a => (a.type === 'guide' || a.type === 'explainer') && !leads.includes(a) && !seconds.includes(a) && daysTo(a.date) >= -30).slice(0, 4);
   if (guides.length) html += `<section class="guides"><div class="wrap"><div class="band-h"><h2>${esc(t.guides)}</h2><span class="muted small">${esc(t.guidesSub)}</span></div><div class="guides-grid">${guides.map(a => { const v = V(a, l), vl = vlang(a, l); return `<article class="guide" ${secVar(a.section)}>${kicker(a, l)}<a class="story-link" href="${href.art(l, a.slug)}" lang="${vl}"><h3>${esc(v.headline)}</h3></a><p lang="${vl}">${esc(v.dek)}</p></article>`; }).join('')}</div></div></section>`;
   html += `<div class="wrap">`;
   if (enOnly.length) html += `<section class="secblock" style="margin-bottom:40px"><div class="band-h"><h2>${esc(t.enOnly)}</h2><span class="muted small">${esc(t.enOnlyNote)}</span></div><ul>${enOnly.map(a => `<li><a href="${href.art('en', a.slug)}" lang="en">${esc(a.en.headline)}</a>${statusBadge(a)}</li>`).join('')}</ul></section>`;
@@ -399,7 +405,7 @@ const melYmd = s => { try { return new Date(s).toLocaleDateString('en-CA', { tim
 function bodyHtml(blocks, l, withAd) {
   let out = '', paras = 0;
   for (const b of blocks || []) {
-    if (typeof b === 'string') { out += `<p>${esc(b)}</p>`; paras++; if (withAd && paras === 3) out += adSlot('inline', l, 3); }
+    if (typeof b === 'string') { out += `<p>${esc(b)}</p>`; paras++; if (withAd && paras === 3 && liveAds('inline').length) out += adSlot('inline', l, 3); }
     else if (b.h) out += `<h2>${esc(b.h)}</h2>`;
     else if (b.ul) out += `<ul>${b.ul.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
     else if (b.dl) out += `<dl class="keydates">${b.dl.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
@@ -411,12 +417,13 @@ function bodyHtml(blocks, l, withAd) {
 function viewArticle(r) {
   const l = r.lang, t = T[l];
   const a = findArticle(r.slug);
+  if (site.partial && (!a || !(a.en && a.en.body)) && !(S.isEditor && S.deskLoaded)) return chrome(r, `<div class="wrap"><div class="art-head">${a ? `${kicker(a, l)}<h1 lang="${vlang(a, l)}">${esc(V(a, l).headline)}</h1><p class="dek" lang="${vlang(a, l)}">${esc(V(a, l).dek)}</p>` : ''}<p class="muted" aria-live="polite">${esc({ en: 'Loading…', hi: 'लोड हो रहा है…', pa: 'ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…' }[l] || 'Loading…')}</p></div></div>`, { activeSec: a && a.section });
   const visible = a && (a.status === 'published' || (S.isEditor && S.deskLoaded));
   if (!visible) return chrome(r, `<div class="wrap"><div class="art-head"><h1>Story not found</h1><p class="dek">It may have been moved or is not yet published.</p><a class="btn" href="${href.home(l)}">${esc(t.home)}</a></div></div>`);
   const vl = vlang(a, l), v = V(a, l);
   const sw = {}; LANGS.forEach(x => { sw[x] = href.art(x, a.slug); });
   const others = LANGS.filter(x => x !== vl && has(a, x)).map(x => `<a href="${href.art(x, a.slug)}" lang="${x}">${LANG_FULL[x]}</a>`).join(' · ');
-  const more = sorted(allArticles().filter(x => x.section === a.section && x.slug !== a.slug)).slice(0, 4);
+  const more = sorted(allArticles().filter(x => x.section === a.section && x.slug !== a.slug && !expired(x))).slice(0, 4);
   const dates = (site.dates || []).filter(d => d.date >= today()).slice(0, 5);
   const draftNote = a.status !== 'published' ? `<div class="draftbar"><div class="wrap"><span class="badge b-${esc(a.status)}">${esc(a.status)}</span> Not public. Only editors can see this page. <span class="badge b-${esc(a.risk || 'green')}">${esc(a.risk || 'green')} risk</span> <a href="${href.desk('edit', a.slug)}">Open in the desk</a></div></div>` : '';
   const srcs = (a.sources || []).length ? `<section><h2>${esc(t.sources)}</h2><ol>${a.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a> <span class="muted">(${esc(t.checked)} ${esc(shortDate(s.checked || a.date, l))})</span></li>`).join('')}</ol></section>` : '';
@@ -569,7 +576,13 @@ const keyWords = a => new Set(((a.en?.headline || '') + ' ' + (a.en?.dek || ''))
 function readNext(a, l, exclude) {
   if (a.status !== 'published') return '';
   const kw = keyWords(a), skip = new Set([a.slug, ...(exclude || []).map(x => x.slug)]);
-  const scored = allArticles().filter(x => !skip.has(x.slug)).map(x => { let sc = 0; keyWords(x).forEach(w => { if (kw.has(w)) sc += 2; }); if (x.section === a.section) sc += 1; return [sc, x]; });
+  // Recent first: only stories from the last 21 days (or the 3 newest if there are too few), never expired ones;
+  // shared key words and the same section raise a story, and the last week gets a bonus.
+  let cand = allArticles().filter(x => !skip.has(x.slug) && !expired(x));
+  const recentC = cand.filter(x => daysTo(x.date) >= -21);
+  cand = recentC.length >= 3 ? recentC : sorted(cand).slice(0, 12);
+  const rel = new Set(a.related || []);
+  const scored = cand.map(x => { let sc = 0; keyWords(x).forEach(w => { if (kw.has(w)) sc += 2; }); if (rel.has(x.slug)) sc += 4; if (x.section === a.section) sc += 2; if (daysTo(x.date) >= -7) sc += 2; return [sc, x]; });
   const pick = scored.sort((p, q) => q[0] - p[0] || String(q[1].date).localeCompare(String(p[1].date)) || (q[1].priority || 0) - (p[1].priority || 0)).slice(0, 3).map(p => p[1]);
   return pick.length ? `<section class="readnext" aria-labelledby="rn-h"><h2 id="rn-h">${esc(({ en: 'Read next', hi: 'आगे पढ़ें', pa: 'ਅੱਗੇ ਪੜ੍ਹੋ' })[l] || 'Read next')}</h2><div class="readnext-grid">${pick.map(x => storyCardSecond(x, l)).join('')}</div></section>` : '';
 }
@@ -990,6 +1003,8 @@ document.addEventListener('submit', async ev => {
 let lastKey = '';
 function render(soft) {
   const r = route();
+  houseShown = false;
+  needData(r);
   const key = location.hash + '|' + (previewMode() ? 'p' : '');
   // keep the editor's typing safe: don't re-render a desk form the user is in the middle of editing
   if (soft && r.view === 'desk' && document.activeElement && document.activeElement.closest('form[data-dform]') && key === lastKey) return;
@@ -1193,7 +1208,31 @@ render();
 nudgeArm();
 
 /* ================= boot: newer data + capabilities ================= */
-fetch('data/site.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => { if (d && d.builtAt && (EMBED.partial || !site.builtAt || d.builtAt > site.builtAt)) { const ae = document.activeElement, sid = ae && ae.id, pos = ae && ae.selectionStart; site = { ...d, pages: d.pages || EMBED.pages }; render(true); if (sid) { const el = document.getElementById(sid); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (e) {} } } } }).catch(() => {});
+/* Pages ship a small snapshot (recent stories, no bodies except the page's own). The full archive (data/site.json) is
+   loaded only when a view needs it (a section page, search, the directory), and another story's text comes from its
+   own small file (data/a/<slug>.json), so a phone reading one story never downloads the whole archive. */
+function rerender() { const ae = document.activeElement, sid = ae && ae.id, pos = ae && ae.selectionStart; render(true); if (sid) { const el = document.getElementById(sid); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (e) {} } } }
+var fullP; // declared without a value: the first render() runs before this line, and must keep what it started
+function loadFull() {
+  if (!site.partial || fullP) return fullP;
+  fullP = fetch('data/site.json').then(r => r.ok ? r.json() : null).then(d => { if (d && d.builtAt) { site = { ...d, pages: d.pages || EMBED.pages }; rerender(); } else fullP = null; }).catch(() => { fullP = null; });
+  return fullP;
+}
+var artP;
+function loadArticle(slug) {
+  artP = artP || {};
+  if (artP[slug]) return artP[slug];
+  artP[slug] = fetch(`data/a/${slug}.json`).then(r => r.ok ? r.json() : null).then(a => {
+    if (a && a.slug === slug) { site = { ...site, articles: [...(site.articles || []).filter(x => x.slug !== slug), a] }; rerender(); }
+    else loadFull();
+  }).catch(() => loadFull());
+  return artP[slug];
+}
+function needData(r) {
+  if (!site.partial) return;
+  if (r.view === 'section' || r.view === 'listing' || (r.view === 'page' && (r.page === 'search' || r.page === 'directory'))) { loadFull(); return; }
+  if (r.view === 'article') { const a = (site.articles || []).find(x => x.slug === r.slug); if (!a || !(a.en && a.en.body)) loadArticle(r.slug); }
+}
 (async () => {
   const c = window.claude; if (!c || !c.use) { S.user = undefined; return; }
   const [user, db] = await Promise.all([c.use('user').catch(() => null), c.use('db').catch(() => null)]);
